@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-primary-purple: hsl(249, 99%, 64%);
+  --color-deep-purple: hsl(278, 94%, 30%);
+  --color-error: hsl(0, 100%, 66%);
+  --color-white: hsl(0, 100%, 100%);
+  --color-gray-200: hsl(270, 3%, 87%);
+  --color-gray-400: hsl(212, 12%, 71%);
+  --color-purple-950: hsl(278, 68%, 11%);
+  
+  --background-image-main-mobile: url('/images/bg-main-mobile.png');
+  --background-image-main-desktop: url('/images/bg-main-desktop.png');
+  --background-image-card-front: url('/images/bg-card-front.png');
+  --background-image-card-back: url('/images/bg-card-back.png');
+
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply min-h-screen bg-white text-purple-950 font-sans;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .btn-primary {
+    @apply w-full bg-purple-950 text-white py-4 px-6 rounded-lg font-medium transition-all hover:opacity-90 active:scale-[0.98];
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-200 rounded-lg outline-none transition-all placeholder:text-gray-400 focus:border-deep-purple;
+  }
+
+  .input-error {
+    @apply border-error focus:border-error;
+  }
+
+  .error-message {
+    @apply text-error text-[12px] mt-1 font-medium;
+  }
+
+  .gradient-border-wrapper {
+    position: relative;
+    padding: 1px;
+    background: var(--gray-200);
+    border-radius: 8px;
+    transition: background 0.3s ease;
+  }
+
+  .gradient-border-wrapper:focus-within {
+    background: var(--primary-gradient);
+  }
 }
