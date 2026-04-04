@@ -12,7 +12,7 @@ interface CardData {
 
 export default function CardDisplay({ data }: { data: CardData }) {
   const formatNumber = (num: string) => {
-    const defaultNum = "9591 6489 6389 101E";
+    const defaultNum = "0000 0000 0000 0000";
     if (!num) return defaultNum;
     const cleaned = num.replace(/\s/g, "");
     const parts = cleaned.match(/.{1,4}/g);
