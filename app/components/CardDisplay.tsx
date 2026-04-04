@@ -49,7 +49,7 @@ export default function CardDisplay({ data }: { data: CardData }) {
 
             {/* Card Details */}
             <div className="absolute bottom-[12%] left-[8%] right-[8%] text-white">
-              <p className="text-[18px] sm:text-[28px] tracking-[2.2px] sm:tracking-[4px] mb-3 sm:mb-8 font-medium">
+              <p className="text-[18px] sm:text-[28px] tracking-[2.2px] sm:tracking-[4px] mb-3 sm:mb-8 font-medium whitespace-nowrap">
                 {formatNumber(data.number)}
               </p>
               <div className="flex justify-between items-center text-[9px] sm:text-[14px] uppercase tracking-widest font-medium">
